@@ -1,0 +1,129 @@
+/* Definições Gerais */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f9;
+    color: #333;
+}
+
+header {
+    background-color: #008000; /* Verde, cor da bandeira */
+    color: #fff;
+    padding: 60px 0;
+    text-align: center;
+    border-bottom: 5px solid #FFD700; /* Amarelo, cor da bandeira */
+}
+
+.header-content {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+header h1 {
+    margin-bottom: 5px;
+    font-size: 2.5em;
+}
+
+header p {
+    font-size: 1.2em;
+    font-style: italic;
+}
+
+main {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+/* Estilo das Seções */
+.historia-section {
+    padding: 40px 0;
+}
+
+.historia-section h2 {
+    color: #008000;
+    border-bottom: 3px solid #FFD700;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+    text-align: center;
+    font-size: 2em;
+}
+
+.content-container {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* Layout dos Blocos de Conteúdo */
+.text-content {
+    flex: 2; /* O texto ocupa mais espaço */
+    padding-right: 20px;
+}
+
+.image-box {
+    flex: 1; /* A imagem ocupa menos espaço */
+    text-align: center;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    padding: 10px;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.image-box img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.caption {
+    font-size: 0.9em;
+    color: #666;
+    font-style: italic;
+}
+
+/* Layout Alternado (Inverte a ordem do texto e da imagem) */
+.historia-section.reverse .content-container {
+    flex-direction: row-reverse;
+}
+
+/* Estilo do Rodapé */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #333;
+    color: #fff;
+    margin-top: 40px;
+    font-size: 0.9em;
+}
+
+/* Responsividade Básica */
+@media (max-width: 768px) {
+    .content-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .text-content {
+        padding-right: 0;
+        order: 2; /* Garante que o texto venha depois da imagem em 'reverse' */
+    }
+
+    .historia-section.reverse .text-content {
+        order: 2; /* Mantém o texto abaixo da imagem no mobile, se for 'reverse' */
+    }
+
+    .image-box {
+        margin-bottom: 20px;
+        order: 1;
+    }
+
+    header h1 {
+        font-size: 2em;
+    }
+}
+
+
